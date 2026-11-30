@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فتوش بنت عبوش</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Tahoma,Arial,sans-serif;
+ background:#fff7fa;color:#392536
+}
+header{
+ background:linear-gradient(135deg,#542642,#a84d77);
+ color:white;padding:25px 18px;text-align:center
+}
+header h1{margin:0;font-size:27px}
+header p{color:#ffe1ed}
+nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:12px;background:white;position:sticky;top:0;
+ box-shadow:0 2px 8px #0001
+}
+nav button{
+ border:0;background:#f8e8ef;color:#783c5b;
+ padding:11px 15px;border-radius:20px;
+ white-space:nowrap;cursor:pointer;font-weight:bold
+}
+nav button.active{background:#843c61;color:white}
+main{padding:18px;max-width:1000px;margin:auto}
+h2{color:#853c60}
+.hero{
+ background:linear-gradient(120deg,#f1c4d7,#fff0f6);
+ border-radius:20px;padding:25px;margin-bottom:18px
+}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.card{
+ background:white;padding:18px;border-radius:16px;
+ box-shadow:0 3px 12px #55233c10
+}
+.card small{color:#98748a}
+.number{font-size:25px;color:#a34470;font-weight:bold;margin-top:8px}
+.panel{display:none}
+.panel.active{display:block}
+.item{
+ background:white;padding:16px;border-radius:13px;
+ margin:10px 0;border:1px solid #f4dce7
+}
+input{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #e6c6d5;border-radius:10px
+}
+.action{
+ background:#843c61;color:white;border:0;
+ padding:12px 20px;border-radius:10px;cursor:pointer
+}
+footer{text-align:center;padding:25px;color:#98748a}
+@media(min-width:700px){
+ .cards{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌸 فتوش بنت عبوش 🌸</h1>
+<p>معاً نصنع النجاح ونكبر معاً</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">الرئيسية</button>
+<button onclick="show('team',this)">فريقي</button>
+<button onclick="show('sales',this)">المبيعات</button>
+<button onclick="show('products',this)">المنتجات</button>
+<button onclick="show('join',this)">تسجيل عضوة</button>
+</nav>
+
+<main>
+<section id="home" class="panel active">
+<div class="hero">
+<h2>مرحبا بك في عالم فتوش بنت عبوش 💗</h2>
+<p>مساحة نسائية للتعاون والتسويق وتطوير المهارات.</p>
+</div>
+<h2>لوحة القيادة</h2>
+<div class="cards">
+<div class="card"><small>الأرباح التجريبية</small><div class="number">2,500 DH</div></div>
+<div class="card"><small>عضوات الفريق</small><div class="number">24</div></div>
+<div class="card"><small>المبيعات التجريبية</small><div class="number">15</div></div>
+<div class="card"><small>العمولات التجريبية</small><div class="number">750 DH</div></div>
+</div>
+<p style="color:#a34470">* جميع الأرقام المعروضة تجريبية وليست أرباحاً حقيقية.</p>
+</section>
+
+<section id="team" class="panel">
+<h2>👩‍👩‍👧 فريقي</h2>
+<div class="item">🌸 العضوة الأولى — المستوى الأول</div>
+<div class="item">🌷 العضوة الثانية — المستوى الأول</div>
+<div class="item">🌺 العضوة الثالثة — المستوى الثاني</div>
+</section>
+
+<section id="sales" class="panel">
+<h2>💰 المبيعات والعمولات</h2>
+<div class="card">
+<p>إجمالي المبيعات التجريبية</p>
+<div class="number">5,000 DH</div>
+<p>العمولات التجريبية: 750 DH</p>
+</div>
+</section>
+
+<section id="products" class="panel">
+<h2>🛍️ منتجاتنا</h2>
+<div class="item">🌸 المنتج الأول — أضيفي وصف المنتج والثمن</div>
+<div class="item">🌷 المنتج الثاني — أضيفي وصف المنتج والثمن</div>
+<div class="item">🌺 المنتج الثالث — أضيفي وصف المنتج والثمن</div>
+</section>
+
+<section id="join" class="panel">
+<h2>💗 تسجيل عضوة جديدة</h2>
+<form id="joinForm">
+<label>الاسم الكامل</label>
+<input id="name" required placeholder="الاسم الكامل">
+<label>رقم الهاتف</label>
+<input id="phone" required type="tel" placeholder="رقم الهاتف">
+<label>المدينة</label>
+<input id="city" placeholder="المدينة">
+<button class="action" type="submit">تسجيل تجريبي</button>
+</form>
+<div id="result"></div>
+</section>
+</main>
+
+<footer>
+© 2026 فتوش بنت عبوش — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function show(id,btn){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+}
+document.getElementById('joinForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ let name=document.getElementById('name').value;
+ document.getElementById('result').innerHTML=
+ '<div class="item">🌸 تم تسجيل '+escapeHTML(name)+' تجريبياً بنجاح!</div>';
+ this.reset();
+});
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+</script>
+</body>
+</html>
